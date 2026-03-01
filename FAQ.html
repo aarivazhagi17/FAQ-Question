@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+
+    <style>
+        body {
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            background: #477fd3;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .faq-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .faq-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .faq-item {
+            background: #dfdee7;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .faq-question::after {
+            content: "+";
+            position: absolute;
+            right: 20px;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            content: "-";
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 18px;
+            background: #2030ac;
+            color: white;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 15px 18px;
+            max-height: 200px;
+        }
+
+        @media (max-width: 600px) {
+            .faq-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="faq-container">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">What is React?</div>
+            <div class="faq-answer">
+                <p>React is a JavaScript library used to build user interfaces.
+                    It is mainly used to build single-page applications (SPA).
+                    It was developed by Facebook.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What is a Component in React?</div>
+            <div class="faq-answer">
+                <p>A component is a small, reusable piece of UI.
+                    Everything in React is built using components.
+                    There are two types:
+
+                    Functional Components
+
+                    Class Components</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What is JSX?</div>
+            <div class="faq-answer">
+                <p>JSX stands for JavaScript XML.
+                    It allows us to write HTML inside JavaScript.
+                    It makes code easy to understand.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What is Virtual DOM?</div>
+            <div class="faq-answer">
+                <p>Virtual DOM is a copy of the real DOM.
+                    React updates only the changed parts.
+                    This makes React fast.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+            item.querySelector(".faq-question").addEventListener("click", () => {
+                item.classList.toggle("active");
+            });
+        });
+    </script>
+
+</body>
+
+</html>
